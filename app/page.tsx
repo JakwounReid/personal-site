@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
-import { allProjects, allPosts } from "@/lib/content";
+import { allPosts } from "@/lib/content";
 import Subscribe from "@/components/subscribe";
+import EmailCapture from "@/components/email-capture";
 import GtagLink from "@/components/gtag-link";
 import { ArrowIcon } from "@/components/ui";
 import { clarityCall, INTEREST } from "@/lib/booking";
@@ -12,36 +13,57 @@ import { clarityCall, INTEREST } from "@/lib/booking";
 const CLARITY_URL = clarityCall(INTEREST.unsure);
 const SITECHECK_URL = "https://sitecheck.jakwoun.me";
 
+const TITLE = "Jakwoun Reid — Build Your Path";
+const DESCRIPTION =
+  "You don't need a traditional path. You need a clear one. Strategy for career changers and founders: what matters, what to fix first, and what to build.";
+
 export const metadata = {
-  title: "Jakwoun Reid — Digital Infrastructure for Your Business",
-  description:
-    "Diagnosis-first strategy sessions and roadmap teardowns, then sites you own and can edit yourself. Start with a free 15-minute clarity call.",
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "https://jakwoun.me",
+    siteName: "Jakwoun Reid",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-image.jpg"],
+  },
 };
 
-// The three things I sell. Each links to its own page.
+// "Work with me" door, in ladder order. Each links to its own page.
 const offers = [
   {
     eyebrow: "Advisory",
     title: "Strategy",
-    body: "A paid strategy session or a written roadmap teardown. You leave with direction and decisions — what's broken, what matters, what order to fix it in.",
+    body: "A paid session or a written roadmap teardown. You leave with decisions — what's broken, what matters, what order to fix it in.",
     href: "/strategy",
-    cta: "See strategy options",
     featured: true,
-  },
-  {
-    eyebrow: "Build & Handoff",
-    title: "Sites",
-    body: "Move off a platform you rent, or launch something new. Either way you own the code and the account, and you learn to edit it yourself.",
-    href: "/sites",
-    cta: "See site options",
-    featured: false,
   },
   {
     eyebrow: "Advisory",
     title: "Career Strategy",
-    body: "A live session or a written roadmap for your job search. You leave with direction and decisions — your positioning, your target roles, what to fix first.",
+    body: "A live session or a written roadmap for your switch or search. Your positioning, your target roles, what to fix first.",
     href: "/career-strategy",
-    cta: "See career strategy options",
+    featured: false,
+  },
+  {
+    eyebrow: "Ongoing",
+    title: "Advisory Retainer",
+    body: "You run the plan; I'm the second set of eyes on the calls you make along the way. Async, direction only.",
+    href: "/strategy#retainer",
+    featured: false,
+  },
+  {
+    eyebrow: "Build & Handoff",
+    title: "Sites",
+    body: "Move off a platform you rent, or launch something new. You own the code and learn to edit it yourself.",
+    href: "/sites",
     featured: false,
   },
 ];
@@ -53,43 +75,32 @@ export default function Home() {
         new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime()
     )
     .slice(0, 3);
-  const projects = allProjects.slice(0, 3);
 
   return (
     <div className="space-y-16">
       {/* ── HERO ── */}
       <section className="grid md:grid-cols-2 gap-8 items-center">
         <div>
-          <div className="flex flex-wrap gap-2 mb-4">
-            <span className="text-sm font-medium uppercase tracking-widest text-neutral-500">
-              Milwaukee, WI
-            </span>
-            <span className="text-neutral-700">·</span>
-            <Link
-              href="/strategy"
-              className="text-sm font-medium uppercase tracking-widest text-blue-400 transition-colors hover:text-blue-300"
-            >
-              Digital infrastructure for your business
-            </Link>
-          </div>
+          <p className="mb-4 text-sm font-medium uppercase tracking-widest">
+            <span className="text-neutral-500">Milwaukee, WI</span>
+            <span className="mx-2 text-neutral-700">·</span>
+            <span className="text-blue-400">Build Your Path</span>
+          </p>
           <h1 className="text-4xl md:text-5xl font-black leading-tight">
-            Know what to fix first.{" "}
-            <span className="text-blue-400">
-              Then own a site you can change yourself.
-            </span>
+            You don&apos;t need a traditional path.{" "}
+            <span className="text-blue-400">You need a clear one.</span>
           </h1>
           <p className="mt-5 text-neutral-300 text-base max-w-lg">
-            I start with a diagnosis — what&apos;s costing you, what matters,
-            what order to fix it in. When the answer is a better site, I move
-            you to one you own outright and can edit by describing the change.
-            No platform lock-in, no waiting on a developer.
+            I help career changers and founders decide what matters, what to
+            fix first, and what to build. No CS degree — then engineering at
+            Northwestern Mutual.
           </p>
           <div className="mt-6">
             <p className="mb-3 text-sm text-neutral-400">
               Start with a free 15-minute clarity call — a quick fit and scope
               check, no charge. I&apos;ll point you to the right next step.
             </p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <div className="flex flex-wrap items-center gap-3">
               <GtagLink
                 href={CLARITY_URL}
                 event="booking_click"
@@ -101,16 +112,13 @@ export default function Home() {
                 Book a Free Clarity Call
                 <ArrowIcon />
               </GtagLink>
-              <GtagLink
-                href={SITECHECK_URL}
-                event="sitecheck_click"
-                eventParams={{ page: "home", position: "hero" }}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-blue-400 transition-colors hover:text-blue-300"
+              <Link
+                href="/book"
+                className="group inline-flex items-center gap-2 border border-neutral-600 bg-transparent px-6 py-3 text-sm font-bold uppercase tracking-widest text-white transition-all duration-200 hover:border-blue-400 hover:text-blue-400"
               >
-                Or run a free SiteCheck audit →
-              </GtagLink>
+                Get the free book
+                <ArrowIcon />
+              </Link>
             </div>
           </div>
         </div>
@@ -165,62 +173,82 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 3-STEP PLAN ── */}
-      <section className="grid gap-px overflow-hidden rounded-sm border border-neutral-800 bg-neutral-800 sm:grid-cols-3">
-        {[
-          {
-            n: "1",
-            title: "Free clarity call",
-            body: "15 minutes, we find the real problem.",
-          },
-          {
-            n: "2",
-            title: "Get your roadmap",
-            body: "A prioritized plan you keep and can act on.",
-          },
-          {
-            n: "3",
-            title: "You own the next move",
-            body: "Run the plan yourself, or I build it and hand you the keys.",
-          },
-        ].map(({ n, title, body }) => (
-          <div key={n} className="bg-neutral-950 p-5">
-            <span className="font-mono text-sm font-black text-blue-400/50">
-              0{n}
-            </span>
-            <p className="mt-1 font-bold text-white">{title}</p>
-            <p className="mt-1 text-sm text-neutral-400">{body}</p>
-          </div>
-        ))}
-      </section>
-
-      {/* ── OFFERS ── */}
-      <section>
-        <p className="text-xs font-medium uppercase tracking-widest text-blue-400 mb-4">
-          What I do
-        </p>
-        <div className="grid md:grid-cols-3 gap-4">
-          {offers.map(({ eyebrow, title, body, href, cta, featured }) => (
+      {/* ── THREE DOORS ── */}
+      <section className="space-y-4">
+        <div className="grid gap-4 md:grid-cols-2">
+          {/* Door 1 — free */}
+          <div className="flex flex-col border border-neutral-800 bg-neutral-900/50 p-6">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-blue-400">
+              01 · Start free
+            </p>
+            <p className="text-lg font-bold text-white">
+              The Career Switcher&apos;s Framework
+            </p>
+            <p className="mt-2 flex-1 text-sm text-neutral-400">
+              The sequence that matters when you&apos;re coming in from outside
+              the industry. Free — I&apos;ll email you a copy.
+            </p>
             <Link
-              key={title}
-              href={href}
-              className={`group flex flex-col p-6 transition-colors ${
-                featured
-                  ? "border border-blue-500/60 bg-blue-950/10 ring-1 ring-blue-500/20 hover:bg-blue-950/20"
-                  : "border border-neutral-700 hover:bg-neutral-900/50"
-              }`}
+              href="/book"
+              className="group mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:text-blue-300"
             >
-              <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-blue-400">
-                {eyebrow}
-              </p>
-              <p className="font-bold text-white text-lg">{title}</p>
-              <p className="mt-2 flex-1 text-sm text-neutral-400">{body}</p>
-              <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-400 group-hover:text-blue-300">
-                {cta}
-                <ArrowIcon />
-              </span>
+              Get the free book
+              <ArrowIcon />
             </Link>
-          ))}
+          </div>
+
+          {/* Door 2 — do it yourself */}
+          <div className="flex flex-col border border-neutral-800 bg-neutral-900/50 p-6">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-blue-400">
+              02 · Do it yourself
+            </p>
+            <p className="text-lg font-bold text-white">
+              2027 Strategy Planner{" "}
+              <span className="ml-1 rounded-sm border border-blue-400/40 bg-blue-400/10 px-2 py-0.5 align-middle text-[10px] font-semibold uppercase tracking-widest text-blue-400">
+                Coming Oct 19
+              </span>
+            </p>
+            <p className="mt-2 mb-4 flex-1 text-sm text-neutral-400">
+              Plan your year the way I&apos;d run a strategy session. Join the
+              waitlist and you&apos;ll hear the day it&apos;s out.
+            </p>
+            <EmailCapture
+              source="planner"
+              id="home-planner-email"
+              button="Join waitlist"
+              success="You're on the list. I'll email you on launch day."
+            />
+          </div>
+        </div>
+
+        {/* Door 3 — work with me */}
+        <div className="border border-neutral-800 p-6">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-blue-400">
+            03 · Work with me
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {offers.map(({ eyebrow, title, body, href, featured }) => (
+              <Link
+                key={title}
+                href={href}
+                className={`group flex flex-col p-5 transition-colors ${
+                  featured
+                    ? "border border-blue-500/60 bg-blue-950/10 ring-1 ring-blue-500/20 hover:bg-blue-950/20"
+                    : "border border-neutral-700 hover:bg-neutral-900/50"
+                }`}
+              >
+                <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-neutral-500">
+                  {eyebrow}
+                </p>
+                <p className="font-bold text-white">{title}</p>
+                <p className="mt-2 flex-1 text-sm text-neutral-400">{body}</p>
+                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-400 group-hover:text-blue-300">
+                  Learn more
+                  <ArrowIcon />
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -253,39 +281,43 @@ export default function Home() {
       </section>
 
       {/* ── PROJECTS ── */}
-      <section>
-        <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-black tracking-tight">Projects</h2>
-          <Link
-            href="/projects"
-            className="text-sm text-neutral-300 hover:text-white underline underline-offset-4"
-          >
-            View all
-          </Link>
-        </div>
-        <div className="mt-6 grid md:grid-cols-3 gap-6">
-          {projects.map((pr) => (
-            <a
-              key={pr.slug}
-              href={pr.demo ?? pr.repo ?? "#"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border border-neutral-800 p-5 transition-colors hover:border-blue-500/30 hover:bg-blue-950/10"
-            >
-              <div className="text-sm text-neutral-400">
-                {pr.stack?.join(" • ")}
-              </div>
-              <div className="mt-2 font-semibold">{pr.title}</div>
-              <div className="mt-2 text-sm text-neutral-300">{pr.summary}</div>
-            </a>
-          ))}
-        </div>
-      </section>
+      <p className="text-sm text-neutral-400">
+        Things I&apos;ve built along the way —{" "}
+        <Link
+          href="/projects"
+          className="text-blue-400 underline underline-offset-4 hover:text-blue-300"
+        >
+          see projects
+        </Link>
+        .
+      </p>
 
       {/* ── UPDATES ── */}
       <section>
         <Subscribe />
       </section>
+
+      {/* ── FOOTER ── */}
+      <footer className="flex flex-col items-center gap-4 border-t border-neutral-800 pt-8 text-center sm:flex-row sm:justify-between">
+        <nav className="flex flex-wrap justify-center gap-6 text-sm text-neutral-500">
+          <Link href="/projects" className="transition-colors hover:text-neutral-300">
+            Projects
+          </Link>
+          <GtagLink
+            href={SITECHECK_URL}
+            event="sitecheck_click"
+            eventParams={{ page: "home", position: "footer" }}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-neutral-300"
+          >
+            SiteCheck
+          </GtagLink>
+        </nav>
+        <p className="text-xs text-neutral-700">
+          © {new Date().getFullYear()} Jakwoun Reid
+        </p>
+      </footer>
     </div>
   );
 }

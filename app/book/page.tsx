@@ -1,7 +1,21 @@
+import EmailCapture from "@/components/email-capture";
+import GtagLink from "@/components/gtag-link";
 import { ArrowIcon } from "@/components/ui";
+import { clarityCall, INTEREST } from "@/lib/booking";
 
-// Configuration for book purchase - update the URL with your Stripe Checkout link
-const STRIPE_CHECKOUT_URL = "https://buy.stripe.com/5kQ00bcqc8RIfhdfpngA801";
+// Free and email-gated: the form posts source "book" to /api/subscribe, which emails
+// the download link (BOOK_URL). The link itself never appears on this page.
+const CLARITY_URL = clarityCall(INTEREST.careerStrategy);
+const BOOK_SUCCESS = "Check your inbox — it's on the way.";
+
+// TODO(jakwoun): confirm the final book title — used here and in the homepage door.
+const BOOK_TITLE = "The Career Switcher's Framework";
+
+export const metadata = {
+  title: `${BOOK_TITLE} — Free Book | Jakwoun Reid`,
+  description:
+    "A free book for career switchers: the right sequence for moving into tech from a non-traditional background. Enter your email and it's in your inbox.",
+};
 
 export default function BookPage() {
   return (
@@ -12,11 +26,11 @@ export default function BookPage() {
       <section className="space-y-6">
         <div className="space-y-4">
           <p className="text-xs font-medium uppercase tracking-widest text-blue-400">
-            The Book
+            Build Your Path · Free book
           </p>
           {/* Main headline - analytical, not aspirational */}
           <h1 className="text-4xl md:text-5xl font-black tracking-tight leading-tight">
-            The Career Switcher's Framework
+            {BOOK_TITLE}
           </h1>
 
           {/* Subheadline - problem-solution focused */}
@@ -25,16 +39,17 @@ export default function BookPage() {
           </p>
         </div>
 
-        {/* Primary CTA button */}
+        {/* Primary CTA: email gate */}
         <div className="pt-4">
-          <a
-            href={STRIPE_CHECKOUT_URL}
-            className="group inline-flex items-center gap-2 border border-blue-400 bg-blue-400 px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-all duration-200 hover:bg-transparent hover:text-blue-400"
-            aria-label="Purchase the Career Switcher's Framework book"
-          >
-            Get the Book
-            <ArrowIcon />
-          </a>
+          <p className="mb-3 text-sm text-neutral-400">
+            It&apos;s free. Enter your email and I&apos;ll send you a copy.
+          </p>
+          <EmailCapture
+            source="book"
+            id="book-email-top"
+            button="Send me the book"
+            success={BOOK_SUCCESS}
+          />
         </div>
       </section>
 
@@ -203,23 +218,64 @@ export default function BookPage() {
           </p>
         </div>
 
-        {/* Primary CTA button */}
-        <div>
-          <a
-            href={STRIPE_CHECKOUT_URL}
-            className="group inline-flex items-center gap-2 border border-blue-400 bg-blue-400 px-10 py-5 text-sm font-bold uppercase tracking-widest text-black transition-all duration-200 hover:bg-transparent hover:text-blue-400"
-            aria-label="Purchase the Career Switcher's Framework book"
-          >
-            Download the Book
-            <ArrowIcon />
-          </a>
+        {/* Primary CTA: email gate */}
+        <div className="flex justify-center">
+          <EmailCapture
+            source="book"
+            id="book-email-bottom"
+            button="Send me the book"
+            success={BOOK_SUCCESS}
+          />
         </div>
 
         {/* Secondary text - address common concerns */}
         <p className="text-sm text-neutral-400 pt-4">
-          PDF delivered instantly. No signup required.
+          Free. Delivered to your inbox as a PDF.
         </p>
       </section>
+
+      {/* ============================================
+          PAGE FOOTER: NEXT STEPS
+          ============================================ */}
+      <footer className="grid gap-4 border-t border-neutral-800 pt-10 md:grid-cols-2">
+        <div className="border border-neutral-800 bg-neutral-900/50 p-6">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-blue-400">
+            Coming Oct 19
+          </p>
+          <p className="font-bold text-white">2027 Strategy Planner</p>
+          <p className="mt-2 mb-4 text-sm text-neutral-400">
+            Plan your year the way I&apos;d run a strategy session. Join the
+            waitlist and you&apos;ll hear the day it&apos;s out.
+          </p>
+          <EmailCapture
+            source="planner"
+            id="book-planner-email"
+            button="Join waitlist"
+            success="You're on the list. I'll email you on launch day."
+          />
+        </div>
+        <div className="flex flex-col border border-neutral-800 bg-neutral-900/50 p-6">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-blue-400">
+            Want help applying it?
+          </p>
+          <p className="font-bold text-white">Free 15-minute Clarity Call</p>
+          <p className="mt-2 mb-4 flex-1 text-sm text-neutral-400">
+            A quick fit and scope check, no charge. I&apos;ll point you to the
+            right next step for your switch.
+          </p>
+          <GtagLink
+            href={CLARITY_URL}
+            event="booking_click"
+            eventParams={{ page: "book", position: "footer", offer: "triage" }}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 self-start border border-blue-400 bg-blue-400 px-6 py-3 text-sm font-bold uppercase tracking-widest text-black transition-all duration-200 hover:bg-transparent hover:text-blue-400"
+          >
+            Book a Free Clarity Call
+            <ArrowIcon />
+          </GtagLink>
+        </div>
+      </footer>
     </div>
   );
 }
