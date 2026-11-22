@@ -1,21 +1,21 @@
 import Link from "next/link";
 import Image from "next/image";
 import { allPosts } from "@/lib/content";
+import { ProjectCard } from "@/components/project-card";
+import { allProjects, ETSY_SHOP } from "@/lib/projects";
 import Subscribe from "@/components/subscribe";
-import EmailCapture from "@/components/email-capture";
 import GtagLink from "@/components/gtag-link";
 import { ArrowIcon } from "@/components/ui";
 import { clarityCall, INTEREST } from "@/lib/booking";
 
-// Free no-cost entry point to the offer ladder. Paid diagnostics live on /strategy
-// (business) and /career-strategy (career); builds and handoffs live on /sites.
-// Prices are deliberately absent site-wide — scope and cost get set on the clarity call.
+// Products first: what I'm building leads; advisory work is one strip near the end.
+// Prices stay off the site — strategy work is scoped on the free clarity call.
 const CLARITY_URL = clarityCall(INTEREST.unsure);
 const SITECHECK_URL = "https://sitecheck.jakwoun.me";
 
-const TITLE = "Jakwoun Reid — Build Your Path";
+const TITLE = "Jakwoun Reid — Planners, apps and tools for people on their own path";
 const DESCRIPTION =
-  "You don't need a traditional path. You need a clear one. Strategy for career changers and founders: what matters, what to fix first, and what to build.";
+  "Hyperlinked planners and worksheets for homeschool families, a plant-ID app for smart glasses, and a free book for career changers. Built in Milwaukee by Jakwoun Reid.";
 
 export const metadata = {
   title: TITLE,
@@ -36,44 +36,13 @@ export const metadata = {
   },
 };
 
-// "Work with me" door, in ladder order. Each links to its own page.
-const offers = [
-  {
-    eyebrow: "Advisory",
-    title: "Strategy",
-    body: "A paid session or a written roadmap teardown. You leave with decisions — what's broken, what matters, what order to fix it in.",
-    href: "/strategy",
-    featured: true,
-  },
-  {
-    eyebrow: "Advisory",
-    title: "Career Strategy",
-    body: "A live session or a written roadmap for your switch or search. Your positioning, your target roles, what to fix first.",
-    href: "/career-strategy",
-    featured: false,
-  },
-  {
-    eyebrow: "Ongoing",
-    title: "Advisory Retainer",
-    body: "You run the plan; I'm the second set of eyes on the calls you make along the way. Async, direction only.",
-    href: "/strategy#retainer",
-    featured: false,
-  },
-  {
-    eyebrow: "Build & Handoff",
-    title: "Sites",
-    body: "Move off a platform you rent, or launch something new. You own the code and learn to edit it yourself.",
-    href: "/sites",
-    featured: false,
-  },
-];
+const bySlug = (slug: string) => allProjects.find((p) => p.slug === slug)!;
+const featured = ["planned-pathway", "eyedentify"].map(bySlug);
+const workbench = ["homebase", "site-check", "tech-foundations"].map(bySlug);
 
 export default function Home() {
   const posts = [...allPosts]
-    .sort(
-      (a, b) =>
-        new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime()
-    )
+    .sort((a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime())
     .slice(0, 3);
 
   return (
@@ -87,39 +56,34 @@ export default function Home() {
             <span className="text-blue-400">Build Your Path</span>
           </p>
           <h1 className="text-4xl md:text-5xl font-black leading-tight">
-            You don&apos;t need a traditional path.{" "}
-            <span className="text-blue-400">You need a clear one.</span>
+            I build planners, apps and tools for people{" "}
+            <span className="text-blue-400">on their own path.</span>
           </h1>
           <p className="mt-5 text-neutral-300 text-base max-w-lg">
-            I help career changers and founders decide what matters, what to
-            fix first, and what to build. No CS degree — then engineering at
-            Northwestern Mutual.
+            Hyperlinked planners for homeschool families, a plant-ID app for smart
+            glasses, and a free book for career changers. I came into tech without a
+            CS degree, spent four years engineering payments at Northwestern Mutual,
+            and now teach the next cohort at i.c.stars.
           </p>
-          <div className="mt-6">
-            <p className="mb-3 text-sm text-neutral-400">
-              Start with a free 15-minute clarity call — a quick fit and scope
-              check, no charge. I&apos;ll point you to the right next step.
-            </p>
-            <div className="flex flex-wrap items-center gap-3">
-              <GtagLink
-                href={CLARITY_URL}
-                event="booking_click"
-                eventParams={{ page: "home", position: "hero", offer: "triage" }}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 border border-blue-400 bg-blue-400 px-6 py-3 text-sm font-bold uppercase tracking-widest text-black transition-all duration-200 hover:bg-transparent hover:text-blue-400"
-              >
-                Book a Free Clarity Call
-                <ArrowIcon />
-              </GtagLink>
-              <Link
-                href="/book"
-                className="group inline-flex items-center gap-2 border border-neutral-600 bg-transparent px-6 py-3 text-sm font-bold uppercase tracking-widest text-white transition-all duration-200 hover:border-blue-400 hover:text-blue-400"
-              >
-                Get the free book
-                <ArrowIcon />
-              </Link>
-            </div>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <GtagLink
+              href={ETSY_SHOP}
+              event="shop_click"
+              eventParams={{ page: "home", position: "hero", product: "planned-pathway" }}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 border border-blue-400 bg-blue-400 px-6 py-3 text-sm font-bold uppercase tracking-widest text-black transition-all duration-200 hover:bg-transparent hover:text-blue-400"
+            >
+              Shop Planned Pathway
+              <ArrowIcon />
+            </GtagLink>
+            <Link
+              href="/book"
+              className="group inline-flex items-center gap-2 border border-neutral-600 bg-transparent px-6 py-3 text-sm font-bold uppercase tracking-widest text-white transition-all duration-200 hover:border-blue-400 hover:text-blue-400"
+            >
+              Get the free book
+              <ArrowIcon />
+            </Link>
           </div>
         </div>
         <div className="flex justify-center md:justify-end">
@@ -132,11 +96,10 @@ export default function Home() {
               className="rounded-2xl shadow-lg"
               priority
             />
-            {/* Identity line — demoted from the hero H1 but kept present. */}
             <p className="mt-4 text-center text-sm font-semibold text-neutral-300">
               Jakwoun Reid
               <span className="block text-xs font-normal text-neutral-500">
-                Systems Consultant · Engineer · Builder
+                Builder · Engineer · Educator
               </span>
             </p>
             <div className="mt-4 flex justify-center gap-4 flex-wrap">
@@ -173,82 +136,51 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── THREE DOORS ── */}
-      <section className="space-y-4">
-        <div className="grid gap-4 md:grid-cols-2">
-          {/* Door 1 — free */}
-          <div className="flex flex-col border border-neutral-800 bg-neutral-900/50 p-6">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-blue-400">
-              01 · Start free
-            </p>
-            <p className="text-lg font-bold text-white">
-              The Career Switcher&apos;s Framework
-            </p>
-            <p className="mt-2 flex-1 text-sm text-neutral-400">
-              The sequence that matters when you&apos;re coming in from outside
-              the industry. Free — I&apos;ll email you a copy.
-            </p>
-            <Link
-              href="/book"
-              className="group mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:text-blue-300"
-            >
-              Get the free book
-              <ArrowIcon />
-            </Link>
-          </div>
-
-          {/* Door 2 — do it yourself */}
-          <div className="flex flex-col border border-neutral-800 bg-neutral-900/50 p-6">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-blue-400">
-              02 · Do it yourself
-            </p>
-            <p className="text-lg font-bold text-white">
-              2027 Strategy Planner{" "}
-              <span className="ml-1 rounded-sm border border-blue-400/40 bg-blue-400/10 px-2 py-0.5 align-middle text-[10px] font-semibold uppercase tracking-widest text-blue-400">
-                Coming Oct 19
+      {/* ── WHAT I'M BUILDING ── */}
+      <section>
+        <p className="mb-3 text-xs font-medium uppercase tracking-widest text-blue-400">What I&apos;m building</p>
+        <h2 className="text-2xl font-black tracking-tight text-white sm:text-3xl">Products</h2>
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
+          {featured.map((p) => (
+            <ProjectCard key={p.slug} project={p} size="lg" />
+          ))}
+          <Link
+            href="/book"
+            className="group flex flex-col border border-neutral-800 bg-neutral-900/50 p-6 transition-colors hover:border-blue-500/40 hover:bg-blue-950/10"
+          >
+            <div className="flex items-center gap-2">
+              <span className="rounded-sm border border-blue-400/40 bg-blue-400/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-blue-400">
+                Free
               </span>
+              <span className="text-xs text-neutral-500">Book · PDF by email</span>
+            </div>
+            <p className="mt-3 text-xl font-bold text-white">The Career Switcher&apos;s Framework</p>
+            <p className="mt-2 flex-1 text-sm text-neutral-400">
+              You don&apos;t need a traditional path. You need a clear one. The sequence
+              that matters when you&apos;re coming into tech from outside the industry.
             </p>
-            <p className="mt-2 mb-4 flex-1 text-sm text-neutral-400">
-              Plan your year the way I&apos;d run a strategy session. Join the
-              waitlist and you&apos;ll hear the day it&apos;s out.
-            </p>
-            <EmailCapture
-              source="planner"
-              id="home-planner-email"
-              button="Join waitlist"
-              success="You're on the list. I'll email you on launch day."
-            />
-          </div>
+            <span className="mt-4 text-sm font-semibold text-blue-400 group-hover:text-blue-300">
+              Get the free book →
+            </span>
+          </Link>
         </div>
+      </section>
 
-        {/* Door 3 — work with me */}
-        <div className="border border-neutral-800 p-6">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-blue-400">
-            03 · Work with me
-          </p>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {offers.map(({ eyebrow, title, body, href, featured }) => (
-              <Link
-                key={title}
-                href={href}
-                className={`group flex flex-col p-5 transition-colors ${
-                  featured
-                    ? "border border-blue-500/60 bg-blue-950/10 ring-1 ring-blue-500/20 hover:bg-blue-950/20"
-                    : "border border-neutral-700 hover:bg-neutral-900/50"
-                }`}
-              >
-                <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-neutral-500">
-                  {eyebrow}
-                </p>
-                <p className="font-bold text-white">{title}</p>
-                <p className="mt-2 flex-1 text-sm text-neutral-400">{body}</p>
-                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-400 group-hover:text-blue-300">
-                  Learn more
-                  <ArrowIcon />
-                </span>
-              </Link>
-            ))}
+      {/* ── WORKBENCH ── */}
+      <section>
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="mb-3 text-xs font-medium uppercase tracking-widest text-blue-400">Also on the workbench</p>
+            <h2 className="text-2xl font-black tracking-tight text-white">Tools and teaching</h2>
           </div>
+          <Link href="/projects" className="shrink-0 text-sm text-neutral-300 underline underline-offset-4 hover:text-white">
+            All projects
+          </Link>
+        </div>
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
+          {workbench.map((p) => (
+            <ProjectCard key={p.slug} project={p} />
+          ))}
         </div>
       </section>
 
@@ -280,17 +212,30 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── PROJECTS ── */}
-      <p className="text-sm text-neutral-400">
-        Things I&apos;ve built along the way —{" "}
-        <Link
-          href="/projects"
-          className="text-blue-400 underline underline-offset-4 hover:text-blue-300"
+      {/* ── WORK WITH ME ── */}
+      <section className="flex flex-col gap-5 border border-neutral-800 p-6 md:flex-row md:items-center md:justify-between">
+        <div className="max-w-xl">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-blue-400">Work with me</p>
+          <p className="text-neutral-300">
+            I also do strategy sessions for founders and career changers: what matters,
+            what to fix first, and what to build.{" "}
+            <Link href="/strategy" className="text-blue-400 underline underline-offset-4 hover:text-blue-300">Business</Link>
+            {" · "}
+            <Link href="/career-strategy" className="text-blue-400 underline underline-offset-4 hover:text-blue-300">Career</Link>
+          </p>
+        </div>
+        <GtagLink
+          href={CLARITY_URL}
+          event="booking_click"
+          eventParams={{ page: "home", position: "work-with-me", offer: "triage" }}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex shrink-0 items-center gap-2 border border-neutral-600 px-5 py-3 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:border-blue-400 hover:text-blue-400"
         >
-          see projects
-        </Link>
-        .
-      </p>
+          Free 15-minute call
+          <ArrowIcon />
+        </GtagLink>
+      </section>
 
       {/* ── UPDATES ── */}
       <section>
@@ -302,6 +247,12 @@ export default function Home() {
         <nav className="flex flex-wrap justify-center gap-6 text-sm text-neutral-500">
           <Link href="/projects" className="transition-colors hover:text-neutral-300">
             Projects
+          </Link>
+          <a href={ETSY_SHOP} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-neutral-300">
+            Shop
+          </a>
+          <Link href="/strategy" className="transition-colors hover:text-neutral-300">
+            Work with me
           </Link>
           <GtagLink
             href={SITECHECK_URL}

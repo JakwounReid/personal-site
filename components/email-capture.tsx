@@ -10,7 +10,7 @@ export default function EmailCapture({
   button,
   success,
 }: {
-  source: 'book' | 'planner';
+  source: 'book' | 'planner' | 'workbook';
   id: string;
   button: string;
   success: string;

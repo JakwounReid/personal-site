@@ -240,16 +240,16 @@ export default function BookPage() {
       <footer className="grid gap-4 border-t border-neutral-800 pt-10 md:grid-cols-2">
         <div className="border border-neutral-800 bg-neutral-900/50 p-6">
           <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-blue-400">
-            Coming Oct 19
+            Coming next
           </p>
-          <p className="font-bold text-white">2027 Strategy Planner</p>
+          <p className="font-bold text-white">Career Strategy Workbook</p>
           <p className="mt-2 mb-4 text-sm text-neutral-400">
-            Plan your year the way I&apos;d run a strategy session. Join the
-            waitlist and you&apos;ll hear the day it&apos;s out.
+            The book&apos;s exercises as a guided workbook, for your tablet or
+            paper. Join the waitlist and you&apos;ll hear the day it&apos;s out.
           </p>
           <EmailCapture
-            source="planner"
-            id="book-planner-email"
+            source="workbook"
+            id="book-workbook-email"
             button="Join waitlist"
             success="You're on the list. I'll email you on launch day."
           />

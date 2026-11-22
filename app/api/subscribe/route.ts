@@ -14,6 +14,7 @@ const ALLOWED_SOURCES = new Set([
   "home",
   "book",
   "planner",
+  "workbook",
   "unknown",
 ]);
 

@@ -1,11 +1,11 @@
 import Link from "next/link";
+import { ETSY_SHOP } from "@/lib/projects";
 
-// Projects and SiteCheck live in the homepage footer, not the nav.
+// Products first: Projects and the shop lead; advisory work sits behind "Work with me".
 const links = [
-  { href: "/strategy", label: "Strategy" },
-  { href: "/career-strategy", label: "Career" },
+  { href: "/projects", label: "Projects" },
+  { href: ETSY_SHOP, label: "Shop", external: true },
   { href: "/book", label: "Book" },
-  { href: "/sites", label: "Sites" },
   { href: "/blog", label: "Blog" },
 ];
 
@@ -17,11 +17,23 @@ export default function SiteHeader() {
           Jakwoun Reid
         </Link>
         <nav className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-sm text-neutral-300">
-          {links.map(({ href, label }) => (
-            <Link key={href} href={href} className="py-2 hover:text-white">
-              {label}
-            </Link>
-          ))}
+          {links.map(({ href, label, external }) =>
+            external ? (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="py-2 hover:text-white">
+                {label}
+              </a>
+            ) : (
+              <Link key={href} href={href} className="py-2 hover:text-white">
+                {label}
+              </Link>
+            )
+          )}
+          <Link
+            href="/strategy"
+            className="rounded-sm border border-blue-400/40 bg-blue-400/10 px-3 py-2 text-xs font-semibold uppercase tracking-widest text-blue-400 transition-colors hover:bg-blue-400/20"
+          >
+            Work with me
+          </Link>
         </nav>
       </div>
     </header>
