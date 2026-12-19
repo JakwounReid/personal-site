@@ -12,7 +12,7 @@ const CLARITY_URL = clarityCall(INTEREST.unsure);
 const FACILITATION_URL = clarityCall(INTEREST.facilitation);
 
 // Set once the Etsy listing is live; the product card only renders with a URL.
-const CAREER_RESET_URL: string | null = null;
+const CAREER_RESET_URL: string | null = "https://www.etsy.com/listing/4644418416";
 const PLANNED_PATHWAY_URL = "https://plannedpathway.com";
 
 export const metadata = {
