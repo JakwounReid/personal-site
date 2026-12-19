@@ -65,8 +65,8 @@ const products = [
   {
     title: "You Don't Need a Traditional Path",
     body: "The free book: a ten-chapter framework for building a career without the standard credentials.",
-    href: "/blog/build-your-path-ch1-you-dont-need-a-traditional-path",
-    cta: "Start reading",
+    href: "/book",
+    cta: "Get it free",
   },
   {
     title: "Planned Pathway Co.",
