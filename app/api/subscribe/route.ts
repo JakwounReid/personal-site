@@ -11,6 +11,8 @@ const ALLOWED_SOURCES = new Set([
   "footer",
   "teardown",
   "home",
+  "charter",
+  "book",
   "unknown",
 ]);
 

@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/sites',
     '/strategy',
     '/career-strategy',
+    '/chief-of-staff',
     '/log',
   ].map((path) => ({
     url: `${BASE}${path}`,
