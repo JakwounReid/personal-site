@@ -14,14 +14,14 @@ export default function SiteHeader() {
           <Link href="/blog" className="py-2 hover:text-white">
             Blog
           </Link>
-          <Link href="/sites" className="py-2 hover:text-white">
-            Sites
+          <Link href="/career-strategy" className="hidden py-2 hover:text-white sm:inline">
+            Career
           </Link>
           <Link
-            href="/strategy"
+            href="/chief-of-staff"
             className="rounded-sm border border-blue-400/40 bg-blue-400/10 px-3 py-2 text-xs font-semibold uppercase tracking-widest text-blue-400 transition-colors hover:bg-blue-400/20"
           >
-            Work with me
+            AI Chief of Staff
           </Link>
         </nav>
       </div>

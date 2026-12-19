@@ -6,43 +6,73 @@ import GtagLink from "@/components/gtag-link";
 import { ArrowIcon } from "@/components/ui";
 import { clarityCall, INTEREST } from "@/lib/booking";
 
-// Free no-cost entry point to the offer ladder. Paid diagnostics live on /strategy
-// (business) and /career-strategy (career); builds and handoffs live on /sites.
-// Prices are deliberately absent site-wide — scope and cost get set on the clarity call.
+// Free 15-minute clarity call is the one entry point. Prices are deliberately absent
+// site-wide; scope and cost get set on the call.
 const CLARITY_URL = clarityCall(INTEREST.unsure);
-const SITECHECK_URL = "https://sitecheck.jakwoun.me";
+const FACILITATION_URL = clarityCall(INTEREST.facilitation);
+
+// Set once the Etsy listing is live; the product card only renders with a URL.
+const CAREER_RESET_URL: string | null = null;
+const PLANNED_PATHWAY_URL = "https://plannedpathway.com";
 
 export const metadata = {
-  title: "Jakwoun Reid — Digital Infrastructure for Your Business",
+  title: "Jakwoun Reid — AI Chief of Staff Setup & Career Strategy",
   description:
-    "Diagnosis-first strategy sessions and roadmap teardowns, then sites you own and can edit yourself. Start with a free 15-minute clarity call.",
+    "I help coaches and consultants run their AI like a small team, and help career changers build a strategy instead of guessing. Engineer and technology facilitator in Milwaukee.",
+  alternates: { canonical: "https://jakwoun.me" },
 };
 
-// The three things I sell. Each links to its own page.
+// What I offer. Each links to its own page or straight to the clarity call.
 const offers = [
   {
-    eyebrow: "Advisory",
-    title: "Strategy",
-    body: "A paid strategy session or a written roadmap teardown. You leave with direction and decisions — what's broken, what matters, what order to fix it in.",
-    href: "/strategy",
-    cta: "See strategy options",
+    eyebrow: "For coaches & consultants",
+    title: "AI Chief of Staff",
+    body: "Run your AI like a small team. We decide what it owns and what stays with you, set it up in tools you already use, and you leave with a ten-minute weekly routine.",
+    href: "/chief-of-staff",
+    cta: "See how it works",
     featured: true,
+    external: false,
   },
   {
-    eyebrow: "Build & Handoff",
-    title: "Sites",
-    body: "Move off a platform you rent, or launch something new. Either way you own the code and the account, and you learn to edit it yourself.",
-    href: "/sites",
-    cta: "See site options",
-    featured: false,
-  },
-  {
-    eyebrow: "Advisory",
+    eyebrow: "For career changers",
     title: "Career Strategy",
-    body: "A live session or a written roadmap for your job search. You leave with direction and decisions — your positioning, your target roles, what to fix first.",
+    body: "A live session or a written roadmap for your next move. You leave with positioning, target roles and what to fix first.",
     href: "/career-strategy",
-    cta: "See career strategy options",
+    cta: "See career strategy",
     featured: false,
+    external: false,
+  },
+  {
+    eyebrow: "For programs & teams",
+    title: "Workshops & Facilitation",
+    body: "Hands-on technology and AI sessions for adult learners and small teams, from the facilitator who teaches them at i.c.stars.",
+    href: FACILITATION_URL,
+    cta: "Talk about a session",
+    featured: false,
+    external: true,
+  },
+];
+
+const products = [
+  ...(CAREER_RESET_URL
+    ? [{
+        title: "2027 Career Reset",
+        body: "A 17-page year-end career audit and 90-day plan, built from the book's exercises. Print, iPad and e-ink.",
+        href: CAREER_RESET_URL,
+        cta: "Get it on Etsy",
+      }]
+    : []),
+  {
+    title: "You Don't Need a Traditional Path",
+    body: "The free book: a ten-chapter framework for building a career without the standard credentials.",
+    href: "/blog/build-your-path-ch1-you-dont-need-a-traditional-path",
+    cta: "Start reading",
+  },
+  {
+    title: "Planned Pathway Co.",
+    body: "Hyperlinked planners and printables for e-ink tablets, iPad and paper.",
+    href: PLANNED_PATHWAY_URL,
+    cta: "Visit the shop",
   },
 ];
 
@@ -66,28 +96,26 @@ export default function Home() {
             </span>
             <span className="text-neutral-700">·</span>
             <Link
-              href="/strategy"
+              href="/chief-of-staff"
               className="text-sm font-medium uppercase tracking-widest text-blue-400 transition-colors hover:text-blue-300"
             >
-              Digital infrastructure for your business
+              AI Chief of Staff setup
             </Link>
           </div>
           <h1 className="text-4xl md:text-5xl font-black leading-tight">
-            Know what to fix first.{" "}
-            <span className="text-blue-400">
-              Then own a site you can change yourself.
-            </span>
+            Put AI to work.{" "}
+            <span className="text-blue-400">Keep the decisions that matter.</span>
           </h1>
           <p className="mt-5 text-neutral-300 text-base max-w-lg">
-            I start with a diagnosis — what&apos;s costing you, what matters,
-            what order to fix it in. When the answer is a better site, I move
-            you to one you own outright and can edit by describing the change.
-            No platform lock-in, no waiting on a developer.
+            I help coaches, consultants and solo professionals run their AI like
+            a small team: clear roles, a short leash at first, ten minutes of
+            direction a week. And I help career changers build a strategy instead
+            of guessing, the same way I got into tech without a degree.
           </p>
           <div className="mt-6">
             <p className="mb-3 text-sm text-neutral-400">
-              Start with a free 15-minute clarity call — a quick fit and scope
-              check, no charge. I&apos;ll point you to the right next step.
+              Start with a free 15-minute clarity call. I&apos;ll point you to the
+              right next step.
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               <GtagLink
@@ -101,16 +129,12 @@ export default function Home() {
                 Book a Free Clarity Call
                 <ArrowIcon />
               </GtagLink>
-              <GtagLink
-                href={SITECHECK_URL}
-                event="sitecheck_click"
-                eventParams={{ page: "home", position: "hero" }}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/chief-of-staff#charter"
                 className="text-sm text-blue-400 transition-colors hover:text-blue-300"
               >
-                Or run a free SiteCheck audit →
-              </GtagLink>
+                Or get the free AI Chief of Staff Charter →
+              </Link>
             </div>
           </div>
         </div>
@@ -128,7 +152,7 @@ export default function Home() {
             <p className="mt-4 text-center text-sm font-semibold text-neutral-300">
               Jakwoun Reid
               <span className="block text-xs font-normal text-neutral-500">
-                Systems Consultant · Engineer · Builder
+                Engineer · Technology Facilitator, i.c.stars
               </span>
             </p>
             <div className="mt-4 flex justify-center gap-4 flex-wrap">
@@ -165,61 +189,63 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 3-STEP PLAN ── */}
-      <section className="grid gap-px overflow-hidden rounded-sm border border-neutral-800 bg-neutral-800 sm:grid-cols-3">
-        {[
-          {
-            n: "1",
-            title: "Free clarity call",
-            body: "15 minutes, we find the real problem.",
-          },
-          {
-            n: "2",
-            title: "Get your roadmap",
-            body: "A prioritized plan you keep and can act on.",
-          },
-          {
-            n: "3",
-            title: "You own the next move",
-            body: "Run the plan yourself, or I build it and hand you the keys.",
-          },
-        ].map(({ n, title, body }) => (
-          <div key={n} className="bg-neutral-950 p-5">
-            <span className="font-mono text-sm font-black text-blue-400/50">
-              0{n}
-            </span>
-            <p className="mt-1 font-bold text-white">{title}</p>
-            <p className="mt-1 text-sm text-neutral-400">{body}</p>
-          </div>
-        ))}
-      </section>
-
       {/* ── OFFERS ── */}
       <section>
         <p className="text-xs font-medium uppercase tracking-widest text-blue-400 mb-4">
           What I do
         </p>
         <div className="grid md:grid-cols-3 gap-4">
-          {offers.map(({ eyebrow, title, body, href, cta, featured }) => (
-            <Link
+          {offers.map(({ eyebrow, title, body, href, cta, featured, external }) => {
+            const cls = `group flex flex-col p-6 transition-colors ${
+              featured
+                ? "border border-blue-500/60 bg-blue-950/10 ring-1 ring-blue-500/20 hover:bg-blue-950/20"
+                : "border border-neutral-700 hover:bg-neutral-900/50"
+            }`;
+            const inner = (
+              <>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-blue-400">
+                  {eyebrow}
+                </p>
+                <p className="font-bold text-white text-lg">{title}</p>
+                <p className="mt-2 flex-1 text-sm text-neutral-400">{body}</p>
+                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-400 group-hover:text-blue-300">
+                  {cta}
+                  <ArrowIcon />
+                </span>
+              </>
+            );
+            return external ? (
+              <a key={title} href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+                {inner}
+              </a>
+            ) : (
+              <Link key={title} href={href} className={cls}>
+                {inner}
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ── PRODUCTS ── */}
+      <section>
+        <p className="text-xs font-medium uppercase tracking-widest text-blue-400 mb-4">
+          Things I make
+        </p>
+        <div className={`grid gap-4 ${products.length > 2 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+          {products.map(({ title, body, href, cta }) => (
+            <a
               key={title}
               href={href}
-              className={`group flex flex-col p-6 transition-colors ${
-                featured
-                  ? "border border-blue-500/60 bg-blue-950/10 ring-1 ring-blue-500/20 hover:bg-blue-950/20"
-                  : "border border-neutral-700 hover:bg-neutral-900/50"
-              }`}
+              {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="group flex flex-col border border-neutral-800 p-5 transition-colors hover:border-blue-500/30 hover:bg-blue-950/10"
             >
-              <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-blue-400">
-                {eyebrow}
-              </p>
-              <p className="font-bold text-white text-lg">{title}</p>
+              <p className="font-semibold text-white">{title}</p>
               <p className="mt-2 flex-1 text-sm text-neutral-400">{body}</p>
-              <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-400 group-hover:text-blue-300">
-                {cta}
-                <ArrowIcon />
+              <span className="mt-3 text-sm font-semibold text-blue-400 group-hover:text-blue-300">
+                {cta} →
               </span>
-            </Link>
+            </a>
           ))}
         </div>
       </section>

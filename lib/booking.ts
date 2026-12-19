@@ -19,6 +19,9 @@ export const INTEREST = {
   websites: "Website Build",
   businessStrategy: "Business Strategy",
   careerStrategy: "Career Strategy",
+  // These two must also be added as options in the Cal question before they prefill.
+  aiChiefOfStaff: "AI Chief of Staff",
+  facilitation: "Workshops & Facilitation",
   unsure: "Not Sure Yet",
 } as const;
 

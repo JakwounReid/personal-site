@@ -4,9 +4,9 @@ import SiteHeader from '@/components/site-header'
 import Script from 'next/script'
 import { Analytics } from '@vercel/analytics/next'
 
-const SITE_TITLE = 'Jakwoun Reid — Digital Infrastructure for Your Business';
+const SITE_TITLE = 'Jakwoun Reid — AI Chief of Staff Setup & Career Strategy';
 const SITE_DESCRIPTION =
-  'Digital infrastructure for your business: diagnosis-first strategy sessions and roadmap teardowns, then sites you own and can edit yourself.';
+  'Engineer and technology facilitator in Milwaukee. I help coaches and consultants run their AI like a small team, and help career changers build a strategy instead of guessing.';
 
 export const metadata = {
   title: SITE_TITLE,
