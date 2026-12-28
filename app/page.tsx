@@ -135,7 +135,7 @@ export default function Home() {
         <div className="flex justify-center md:justify-end">
           <div className="relative">
             <Image
-              src="/profile-jakwoun.jpg"
+              src="/headshot-jakwoun.jpg"
               alt="Jakwoun Reid"
               width={300}
               height={300}

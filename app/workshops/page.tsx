@@ -216,7 +216,7 @@ export default function WorkshopsPage() {
           <h2 className={`${h2} mb-8`}>I&apos;ve sat on both sides of the room.</h2>
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
             <Image
-              src="/profile-jakwoun.jpg"
+              src="/headshot-jakwoun.jpg"
               alt="Jakwoun Reid"
               width={160}
               height={160}
