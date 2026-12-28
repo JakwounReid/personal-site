@@ -281,7 +281,7 @@ export default function CareerStrategyPage() {
           </p>
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
             <Image
-              src="/profile-travel.jpg"
+              src="/profile-jakwoun.jpg"
               alt="Jakwoun Reid"
               width={160}
               height={160}
