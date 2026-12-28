@@ -26,6 +26,7 @@ const nextConfig = {
       { source: "/portfolio", destination: "/hire", permanent: true },
       { source: "/contract", destination: "/hire", permanent: true },
       { source: "/resume", destination: "/hire", permanent: true },
+      { source: "/speaking", destination: "/workshops", permanent: false },
       { source: "/work", destination: "/sites", permanent: true },
     ];
   },

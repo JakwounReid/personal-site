@@ -8,30 +8,36 @@ import { clarityCall, INTEREST } from "@/lib/booking";
 
 // Free 15-minute clarity call is the one entry point. Prices are deliberately absent
 // site-wide; scope and cost get set on the call.
-const CLARITY_URL = clarityCall(INTEREST.unsure);
-const FACILITATION_URL = clarityCall(INTEREST.facilitation);
+const BOOKING_URL = clarityCall(INTEREST.facilitation);
 
 // Set once the Etsy listing is live; the product card only renders with a URL.
 const CAREER_RESET_URL: string | null = "https://www.etsy.com/listing/4644418416";
 const PLANNED_PATHWAY_URL = "https://plannedpathway.com";
 
 export const metadata = {
-  title: "Jakwoun Reid — AI Chief of Staff Setup & Career Strategy",
+  title: "Jakwoun Reid | Workshops & Speaking on AI, Learning and Career Change",
   description:
-    "I help coaches and consultants run their AI like a small team, and help career changers build a strategy instead of guessing. Engineer and technology facilitator in Milwaukee.",
+    "Engineer and technology facilitator in Milwaukee. I lead workshops and talks on teaching with AI, putting AI to work with clear limits, and building a career without the traditional path.",
   alternates: { canonical: "https://jakwoun.me" },
 };
 
-// What I offer. Each links to its own page or straight to the clarity call.
+// What I offer. Workshops and speaking lead; each links to its own page.
 const offers = [
+  {
+    eyebrow: "For programs, nonprofits & teams",
+    title: "Workshops & Speaking",
+    body: "Hands-on sessions and talks on teaching with AI, putting AI to work with clear limits, and building a career without the traditional path.",
+    href: "/workshops",
+    cta: "See the sessions",
+    featured: true,
+  },
   {
     eyebrow: "For coaches & consultants",
     title: "AI Chief of Staff",
     body: "Run your AI like a small team. We decide what it owns and what stays with you, set it up in tools you already use, and you leave with a ten-minute weekly routine.",
     href: "/chief-of-staff",
     cta: "See how it works",
-    featured: true,
-    external: false,
+    featured: false,
   },
   {
     eyebrow: "For career changers",
@@ -40,16 +46,6 @@ const offers = [
     href: "/career-strategy",
     cta: "See career strategy",
     featured: false,
-    external: false,
-  },
-  {
-    eyebrow: "For programs & teams",
-    title: "Workshops & Facilitation",
-    body: "Hands-on technology and AI sessions for adult learners and small teams, from the facilitator who teaches them at i.c.stars.",
-    href: FACILITATION_URL,
-    cta: "Talk about a session",
-    featured: false,
-    external: true,
   },
 ];
 
@@ -96,44 +92,42 @@ export default function Home() {
             </span>
             <span className="text-neutral-700">·</span>
             <Link
-              href="/chief-of-staff"
+              href="/workshops"
               className="text-sm font-medium uppercase tracking-widest text-blue-400 transition-colors hover:text-blue-300"
             >
-              AI Chief of Staff setup
+              Workshops &amp; Speaking
             </Link>
           </div>
           <h1 className="text-4xl md:text-5xl font-black leading-tight">
-            Put AI to work.{" "}
-            <span className="text-blue-400">Keep the decisions that matter.</span>
+            People can learn hard things.{" "}
+            <span className="text-blue-400">AI changes how we teach them.</span>
           </h1>
           <p className="mt-5 text-neutral-300 text-base max-w-lg">
-            I help coaches, consultants and solo professionals run their AI like
-            a small team: clear roles, a short leash at first, ten minutes of
-            direction a week. And I help career changers build a strategy instead
-            of guessing, the same way I got into tech without a degree.
+            I lead workshops and talks for training programs, nonprofits and
+            small teams. I got into tech without a CS degree, built software at a
+            Fortune 100 company, and now teach adults who are changing careers.
           </p>
           <div className="mt-6">
             <p className="mb-3 text-sm text-neutral-400">
-              Start with a free 15-minute clarity call. I&apos;ll point you to the
-              right next step.
+              Tell me about your group on a free 15-minute call.
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               <GtagLink
-                href={CLARITY_URL}
+                href={BOOKING_URL}
                 event="booking_click"
-                eventParams={{ page: "home", position: "hero", offer: "triage" }}
+                eventParams={{ page: "home", position: "hero", offer: "workshops" }}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2 border border-blue-400 bg-blue-400 px-6 py-3 text-sm font-bold uppercase tracking-widest text-black transition-all duration-200 hover:bg-transparent hover:text-blue-400"
               >
-                Book a Free Clarity Call
+                Talk about a session
                 <ArrowIcon />
               </GtagLink>
               <Link
-                href="/chief-of-staff#charter"
+                href="/workshops#sessions"
                 className="text-sm text-blue-400 transition-colors hover:text-blue-300"
               >
-                Or get the free AI Chief of Staff Charter →
+                See the sessions →
               </Link>
             </div>
           </div>
@@ -195,7 +189,7 @@ export default function Home() {
           What I do
         </p>
         <div className="grid md:grid-cols-3 gap-4">
-          {offers.map(({ eyebrow, title, body, href, cta, featured, external }) => {
+          {offers.map(({ eyebrow, title, body, href, cta, featured }) => {
             const cls = `group flex flex-col p-6 transition-colors ${
               featured
                 ? "border border-blue-500/60 bg-blue-950/10 ring-1 ring-blue-500/20 hover:bg-blue-950/20"
@@ -214,16 +208,40 @@ export default function Home() {
                 </span>
               </>
             );
-            return external ? (
-              <a key={title} href={href} target="_blank" rel="noopener noreferrer" className={cls}>
-                {inner}
-              </a>
-            ) : (
+            return (
               <Link key={title} href={href} className={cls}>
                 {inner}
               </Link>
             );
           })}
+        </div>
+      </section>
+
+      {/* ── LATEST BLOG POSTS ── */}
+      <section>
+        <div className="flex items-center justify-between">
+          <h2 className="text-2xl font-black tracking-tight">Writing</h2>
+          <Link
+            href="/blog"
+            className="text-sm text-neutral-300 hover:text-white underline underline-offset-4"
+          >
+            View all
+          </Link>
+        </div>
+        <div className="mt-6 grid md:grid-cols-3 gap-6">
+          {posts.map((p) => (
+            <Link
+              key={p.slug}
+              href={`/blog/${p.slug}`}
+              className="border border-neutral-800 p-5 transition-colors hover:border-blue-500/30 hover:bg-blue-950/10"
+            >
+              <div className="text-sm text-neutral-400">
+                {new Date(p.publishDate).toLocaleDateString()}
+              </div>
+              <div className="mt-2 font-semibold">{p.title}</div>
+              <div className="mt-2 text-sm text-neutral-300">{p.summary}</div>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -246,34 +264,6 @@ export default function Home() {
                 {cta} →
               </span>
             </a>
-          ))}
-        </div>
-      </section>
-
-      {/* ── LATEST BLOG POSTS ── */}
-      <section>
-        <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-black tracking-tight">Latest posts</h2>
-          <Link
-            href="/blog"
-            className="text-sm text-neutral-300 hover:text-white underline underline-offset-4"
-          >
-            View all
-          </Link>
-        </div>
-        <div className="mt-6 grid md:grid-cols-3 gap-6">
-          {posts.map((p) => (
-            <Link
-              key={p.slug}
-              href={`/blog/${p.slug}`}
-              className="border border-neutral-800 p-5 transition-colors hover:border-blue-500/30 hover:bg-blue-950/10"
-            >
-              <div className="text-sm text-neutral-400">
-                {new Date(p.publishDate).toLocaleDateString()}
-              </div>
-              <div className="mt-2 font-semibold">{p.title}</div>
-              <div className="mt-2 text-sm text-neutral-300">{p.summary}</div>
-            </Link>
           ))}
         </div>
       </section>
