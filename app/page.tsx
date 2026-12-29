@@ -146,7 +146,7 @@ export default function Home() {
             <p className="mt-4 text-center text-sm font-semibold text-neutral-300">
               Jakwoun Reid
               <span className="block text-xs font-normal text-neutral-500">
-                Engineer · Technology Facilitator, i.c.stars
+                Learning &amp; Development Tech Lead, i.c.stars
               </span>
             </p>
             <div className="mt-4 flex justify-center gap-4 flex-wrap">
