@@ -1,10 +1,13 @@
 import type { MetadataRoute } from 'next'
+import { allPosts } from '@/lib/content'
 
 const BASE = 'https://jakwoun.me'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     '',
+    '/workshops',
+    '/book',
     '/blog',
     '/projects',
     '/sites',
@@ -19,5 +22,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === '' ? 1 : 0.8,
   }))
 
-  return staticRoutes
+  const postRoutes = allPosts.map((p) => ({
+    url: `${BASE}/blog/${p.slug}`,
+    lastModified: new Date(p.publishDate),
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }))
+
+  return [...staticRoutes, ...postRoutes]
 }
